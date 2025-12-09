@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: dim_players
+    description: "Player master dimension."
+    columns:
+      - name: player_id
+        tests:
+          - not_null
+          - unique
+      - name: player_name
+        tests:
+          - not_null
+
+  - name: dim_sessions
+    description: "Season/session dimension."
+    columns:
+      - name: session_id
+        tests: [not_null, unique]
+      - name: session
+        tests: [not_null]
+
+  - name: dim_teams
+    description: "Team master dimension."
+    columns:
+      - name: team_id
+        tests: [not_null, unique]
+      - name: team_name
+        tests: [not_null]
+
+  - name: dim_team_session
+    description: "Team-season bridge dimension."
+    columns:
+      - name: id
+        tests: [not_null, unique]
+      - name: team_id
+        tests: [not_null]
+      - name: session_id
+        tests: [not_null]
+
+  - name: dim_city
+    description: "City dimension."
+    columns:
+      - name: city_id
+        tests: [not_null, unique]
+      - name: city
+        tests: [not_null]
+
+  - name: dim_venue
+    description: "Venue dimension."
+    columns:
+      - name: venue_id
+        tests: [not_null, unique]
+      - name: venue
+        tests: [not_null]
+
+  - name: fct_batsman_scorecard
+    description: "Fact table for batsman performance stats."
+    columns:
+      - name: id
+        tests:
+          - not_null
+          - unique
+      - name: player_id
+        tests:
+          - not_null
+      - name: team_id
+        tests:
+          - not_null
+
+  - name: fct_bowling_scorecard
+    description: "Fact table for bowling performance stats."
+    columns:
+      - name: id
+        tests:
+          - not_null
+          - unique
+      - name: player_id
+        tests:
+          - not_null
+      - name: team_id
+        tests:
+          - not_null

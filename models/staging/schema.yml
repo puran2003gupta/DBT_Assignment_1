@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw_ipl
+    database: IPL_DB
+    schema: RAW
+    tables:
+      - name: IPL_BALL_BY_BALL_2008_2022
+        description: "Raw ball-by-ball data for IPL 2008-2022."
+      - name: IPL_MATCHES_2008_2022
+        description: "Raw match-level data for IPL 2008-2022."
